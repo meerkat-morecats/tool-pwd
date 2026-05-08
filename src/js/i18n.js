@@ -14,9 +14,9 @@ export const i18n = {
             historySection: '历史记录',
 
             // SEO
-            seoTitle: '随机密码生成器 - 安全免费的在线密码工具',
-            seoDescription: '免费在线随机密码生成器，支持自定义密码长度和字符类型，本地存储历史记录，安全可靠无需注册。生成强密码，保护您的账户安全。',
-            seoKeywords: '密码生成器,随机密码,强密码生成,在线密码工具,密码管理,安全密码,密码生成,免费密码生成器',
+            seoTitle: '随机密码生成器 - 离线存储安全可靠',
+            seoDescription: '免费在线随机密码生成器，支持自定义密码长度和字符类型，离线存储历史记录无需联网，数据安全本地保存。',
+            seoKeywords: '密码生成器,随机密码,离线存储,本地存储,强密码生成,在线密码工具',
 
             // 配置
             passwordLength: '密码长度',
@@ -61,6 +61,7 @@ export const i18n = {
             // 历史记录
             emptyHistory: '暂无历史记录',
             imported: '导入',
+            offlineTip: '数据离线存储于本地，安全可靠无需联网',
 
             // 选项描述
             optionsUppercase: '大写',
@@ -80,9 +81,9 @@ export const i18n = {
             historySection: 'History',
 
             // SEO
-            seoTitle: 'Password Generator - Secure Free Online Password Tool',
-            seoDescription: 'Free online random password generator. Customize password length and character types. Local storage for history, secure and no registration required. Generate strong passwords to protect your accounts.',
-            seoKeywords: 'password generator,random password,strong password generator,online password tool,password management,secure password,password maker,free password generator',
+            seoTitle: 'Password Generator - Offline Storage Secure',
+            seoDescription: 'Free online random password generator with customizable length and character types. Offline storage for history, no network required, data securely stored locally.',
+            seoKeywords: 'password generator,random password,offline storage,local storage,strong password generator,online password tool',
 
             // Config
             passwordLength: 'Password Length',
@@ -127,6 +128,7 @@ export const i18n = {
             // History
             emptyHistory: 'No history',
             imported: 'Imported',
+            offlineTip: 'Data stored offline locally, secure and no network required',
 
             // Options description
             optionsUppercase: 'Upper',

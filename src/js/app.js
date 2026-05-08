@@ -6,6 +6,7 @@ export const App = {
     // 依赖注入
     PasswordGenerator: null,
     PasswordStorage: null,
+    i18n: null,
 
     // DOM 元素引用
     elements: {
@@ -24,7 +25,9 @@ export const App = {
         downloadBtn: null,
         clearBtn: null,
         importBtn: null,
-        importFile: null
+        importFile: null,
+        langZh: null,
+        langEn: null
     },
 
     // 当前生成的密码信息（用于保存）
@@ -39,10 +42,12 @@ export const App = {
      * 初始化应用
      * @param {Object} passwordGenerator - 密码生成器模块
      * @param {Object} passwordStorage - 存储模块
+     * @param {Object} i18nInstance - 国际化模块
      */
-    async init(passwordGenerator, passwordStorage) {
+    async init(passwordGenerator, passwordStorage, i18nInstance) {
         this.PasswordGenerator = passwordGenerator;
         this.PasswordStorage = passwordStorage;
+        this.i18n = i18nInstance;
 
         // 获取 DOM 元素引用
         this.elements.lengthSlider = document.getElementById('length-slider');
@@ -61,6 +66,8 @@ export const App = {
         this.elements.clearBtn = document.getElementById('clear-btn');
         this.elements.importBtn = document.getElementById('import-btn');
         this.elements.importFile = document.getElementById('import-file');
+        this.elements.langZh = document.getElementById('lang-zh');
+        this.elements.langEn = document.getElementById('lang-en');
 
         // 初始化 IndexedDB
         try {
@@ -68,11 +75,14 @@ export const App = {
             await this.renderHistory();
         } catch (error) {
             console.error('数据库初始化失败:', error);
-            this.showToast('数据库初始化失败，历史记录功能将不可用', 'error');
+            this.showToast(this.i18n.t('dbInitFailed'), 'error');
         }
 
         // 绑定事件
         this.bindEvents();
+
+        // 应用初始语言
+        this.updateLanguage();
     },
 
     /**
@@ -121,6 +131,52 @@ export const App = {
                 this.importHistory(e.target.files[0]);
             });
         }
+
+        // 语言切换
+        this.elements.langZh.addEventListener('click', () => {
+            this.switchLanguage('zh');
+        });
+
+        this.elements.langEn.addEventListener('click', () => {
+            this.switchLanguage('en');
+        });
+    },
+
+    /**
+     * 切换语言
+     * @param {string} lang - 语言代码
+     */
+    switchLanguage(lang) {
+        if (this.i18n.setLang(lang)) {
+            this.updateLanguage();
+            this.renderHistory();
+        }
+    },
+
+    /**
+     * 更新页面语言
+     */
+    updateLanguage() {
+        const lang = this.i18n.currentLang;
+
+        // 更新 HTML lang 属性
+        document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+
+        // 更新语言按钮状态
+        this.elements.langZh.classList.toggle('active', lang === 'zh');
+        this.elements.langEn.classList.toggle('active', lang === 'en');
+
+        // 更新所有带 data-i18n 属性的元素
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            el.textContent = this.i18n.t(key);
+        });
+
+        // 更新 placeholder
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+            const key = el.getAttribute('data-i18n-placeholder');
+            el.placeholder = this.i18n.t(key);
+        });
     },
 
     /**
@@ -190,7 +246,7 @@ export const App = {
      */
     async savePassword() {
         if (!this.currentPassword) {
-            this.showToast('请先生成密码', 'warning');
+            this.showToast(this.i18n.t('pleaseGenerate'), 'warning');
             return;
         }
 
@@ -198,7 +254,7 @@ export const App = {
             // 检查是否已存在
             const exists = await this.PasswordStorage.exists(this.currentPassword);
             if (exists) {
-                this.showToast('该密码已保存过', 'warning');
+                this.showToast(this.i18n.t('alreadySaved'), 'warning');
                 return;
             }
 
@@ -206,16 +262,16 @@ export const App = {
                 password: this.currentPassword,
                 length: this.currentLength,
                 options: this.currentOptions,
-                optionsDescription: this.PasswordGenerator.getOptionsDescription(this.currentOptions),
+                optionsDescription: this.i18n.getOptionsDescription(this.currentOptions),
                 createdAt: new Date().toISOString()
             };
 
             await this.PasswordStorage.save(record);
             await this.renderHistory();
-            this.showToast('保存成功', 'success');
+            this.showToast(this.i18n.t('saveSuccess'), 'success');
         } catch (error) {
             console.error('保存失败:', error);
-            this.showToast('保存失败', 'error');
+            this.showToast(this.i18n.t('saveFailed'), 'error');
         }
     },
 
@@ -239,7 +295,7 @@ export const App = {
                         password: this.currentPassword,
                         length: this.currentLength,
                         options: this.currentOptions,
-                        optionsDescription: this.PasswordGenerator.getOptionsDescription(this.currentOptions),
+                        optionsDescription: this.i18n.getOptionsDescription(this.currentOptions),
                         createdAt: new Date().toISOString()
                     };
                     await this.PasswordStorage.save(record);
@@ -247,10 +303,10 @@ export const App = {
                 }
             }
 
-            this.showToast('已复制', 'success');
+            this.showToast(this.i18n.t('copied'), 'success');
         } catch (error) {
             console.error('复制失败:', error);
-            this.showToast('复制失败，请手动复制', 'error');
+            this.showToast(this.i18n.t('copyFailed'), 'error');
         }
     },
 
@@ -261,10 +317,10 @@ export const App = {
     async copyHistoryPassword(password) {
         try {
             await navigator.clipboard.writeText(password);
-            this.showToast('已复制', 'success');
+            this.showToast(this.i18n.t('copied'), 'success');
         } catch (error) {
             console.error('复制失败:', error);
-            this.showToast('复制失败', 'error');
+            this.showToast(this.i18n.t('copyFailed'), 'error');
         }
     },
 
@@ -312,15 +368,20 @@ export const App = {
         const date = new Date(record.createdAt);
         const formattedDate = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')} ${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`;
 
+        // 如果是导入的密码，使用当前语言显示
+        const optionsDesc = record.optionsDescription === '导入' || record.optionsDescription === 'Imported'
+            ? this.i18n.t('imported')
+            : (this.i18n.getOptionsDescription(record.options || { uppercase: true, lowercase: true, numbers: true, symbols: true }));
+
         return `
             <div class="history-item">
                 <div class="history-info">
                     <div class="history-password">${this.escapeHTML(record.password)}</div>
-                    <div class="history-meta">${record.length}位 | ${record.optionsDescription} | ${formattedDate}</div>
+                    <div class="history-meta">${record.length}${this.i18n.currentLang === 'zh' ? '位' : ' chars'} | ${optionsDesc} | ${formattedDate}</div>
                 </div>
                 <div class="history-item-actions">
-                    <button class="btn btn-secondary btn-small copy-history-btn" data-password="${this.escapeHTML(record.password)}">复制</button>
-                    <button class="btn btn-danger btn-small delete-btn" data-id="${record.id}">删除</button>
+                    <button class="btn btn-secondary btn-small copy-history-btn" data-password="${this.escapeHTML(record.password)}">${this.i18n.t('copy')}</button>
+                    <button class="btn btn-danger btn-small delete-btn" data-id="${record.id}">${this.i18n.t('delete')}</button>
                 </div>
             </div>
         `;
@@ -345,10 +406,10 @@ export const App = {
         try {
             await this.PasswordStorage.delete(id);
             await this.renderHistory();
-            this.showToast('已删除', 'success');
+            this.showToast(this.i18n.t('deleteSuccess'), 'success');
         } catch (error) {
             console.error('删除失败:', error);
-            this.showToast('删除失败', 'error');
+            this.showToast(this.i18n.t('deleteFailed'), 'error');
         }
     },
 
@@ -360,7 +421,7 @@ export const App = {
             const records = await this.PasswordStorage.getAll();
 
             if (records.length === 0) {
-                this.showToast('暂无历史记录可下载', 'warning');
+                this.showToast(this.i18n.t('noHistory'), 'warning');
                 return;
             }
 
@@ -377,10 +438,10 @@ export const App = {
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
 
-            this.showToast('下载成功', 'success');
+            this.showToast(this.i18n.t('downloadSuccess'), 'success');
         } catch (error) {
             console.error('下载失败:', error);
-            this.showToast('下载失败', 'error');
+            this.showToast(this.i18n.t('downloadFailed'), 'error');
         }
     },
 
@@ -398,7 +459,7 @@ export const App = {
                 .filter(p => p.length > 0);
 
             if (passwords.length === 0) {
-                this.showToast('文件中没有有效的密码', 'warning');
+                this.showToast(this.i18n.t('noValidPasswords'), 'warning');
                 return;
             }
 
@@ -412,7 +473,7 @@ export const App = {
                         password: password,
                         length: password.length,
                         options: { uppercase: true, lowercase: true, numbers: true, symbols: true },
-                        optionsDescription: '导入',
+                        optionsDescription: this.i18n.t('imported'),
                         createdAt: new Date().toISOString()
                     };
                     await this.PasswordStorage.save(record);
@@ -423,10 +484,10 @@ export const App = {
             }
 
             await this.renderHistory();
-            this.showToast(`导入完成：新增 ${imported} 条，跳过 ${skipped} 条重复`, 'success');
+            this.showToast(this.i18n.t('importSuccess', { imported, skipped }), 'success');
         } catch (error) {
             console.error('导入失败:', error);
-            this.showToast('导入失败', 'error');
+            this.showToast(this.i18n.t('importFailed'), 'error');
         }
 
         // 清空文件选择
@@ -437,17 +498,17 @@ export const App = {
      * 清空所有历史记录
      */
     async clearHistory() {
-        if (!confirm('确定要清空所有历史记录吗？此操作不可恢复。')) {
+        if (!confirm(this.i18n.t('clearConfirm'))) {
             return;
         }
 
         try {
             await this.PasswordStorage.clearAll();
             await this.renderHistory();
-            this.showToast('已清空', 'success');
+            this.showToast(this.i18n.t('clearSuccess'), 'success');
         } catch (error) {
             console.error('清空失败:', error);
-            this.showToast('清空失败', 'error');
+            this.showToast(this.i18n.t('clearFailed'), 'error');
         }
     }
 };

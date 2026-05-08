@@ -3,66 +3,81 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>随机密码生成器</title>
+    <title data-i18n="title">随机密码生成器 - 安全免费在线密码工具</title>
+    <meta name="description" content="免费在线随机密码生成器，支持自定义密码长度和字符类型，本地存储历史记录，安全可靠无需注册。生成强密码，保护您的账户安全。">
+    <meta name="keywords" content="密码生成器,随机密码,强密码生成,在线密码工具,密码管理,安全密码,密码生成,免费密码生成器">
+    <meta name="author" content="Password Generator">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="随机密码生成器 - 安全免费在线密码工具">
+    <meta property="og:description" content="免费在线随机密码生成器，支持自定义密码长度和字符类型，本地存储历史记录，安全可靠。">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:locale:alternate" content="en_US">
 </head>
 <body>
     <div class="container">
         <header>
-            <h1>随机密码生成器</h1>
+            <h1 data-i18n="title">随机密码生成器</h1>
+            <div class="lang-switch">
+                <button id="lang-zh" class="lang-btn active" data-lang="zh">中文</button>
+                <button id="lang-en" class="lang-btn" data-lang="en">EN</button>
+            </div>
         </header>
 
         <main>
             <!-- 密码生成区域 -->
             <section class="generator-section">
-                <h2>生成密码</h2>
+                <h2 data-i18n="generateSection">生成密码</h2>
 
                 <div class="config-group">
-                    <label for="length-slider">密码长度: <span id="length-value">16</span></label>
+                    <label for="length-slider"><span data-i18n="passwordLength">密码长度</span>: <span id="length-value">16</span></label>
                     <input type="range" id="length-slider" min="6" max="32" value="16">
                 </div>
 
                 <div class="config-group">
                     <label>
                         <input type="checkbox" id="uppercase" checked>
-                        大写字母 (A-Z)
+                        <span data-i18n="uppercase">大写字母 (A-Z)</span>
                     </label>
                     <label>
                         <input type="checkbox" id="lowercase" checked>
-                        小写字母 (a-z)
+                        <span data-i18n="lowercase">小写字母 (a-z)</span>
                     </label>
                     <label>
                         <input type="checkbox" id="numbers" checked>
-                        数字 (0-9)
+                        <span data-i18n="numbers">数字 (0-9)</span>
                     </label>
                     <label>
                         <input type="checkbox" id="symbols" checked>
-                        特殊字符 (!@#$%^&*)
+                        <span data-i18n="symbols">特殊字符 (!@#$%^&*)</span>
                     </label>
                 </div>
 
-                <button id="generate-btn" class="btn btn-primary">生成密码</button>
+                <button id="generate-btn" class="btn btn-primary" data-i18n="generate">生成密码</button>
 
                 <div class="result-group">
                     <div class="password-wrapper">
-                        <input type="text" id="password-result" readonly placeholder="点击生成密码">
+                        <input type="text" id="password-result" readonly data-i18n-placeholder="placeholder" placeholder="点击生成密码">
                         <div class="password-shine"></div>
                     </div>
                 </div>
                 <div class="result-actions">
-                    <button id="save-btn" class="btn btn-primary">保存</button>
-                    <button id="copy-btn" class="btn btn-secondary">复制</button>
+                    <button id="save-btn" class="btn btn-primary" data-i18n="save">保存</button>
+                    <button id="copy-btn" class="btn btn-secondary" data-i18n="copy">复制</button>
                 </div>
             </section>
 
             <!-- 历史记录区域 -->
             <section class="history-section">
                 <div class="history-header">
-                    <h2>历史记录</h2>
+                    <h2 data-i18n="historySection">历史记录</h2>
                     <div class="history-actions">
                         <input type="file" id="import-file" accept=".txt" style="display: none;">
-                        <button id="import-btn" class="btn btn-secondary">导入</button>
-                        <button id="download-btn" class="btn btn-secondary">下载</button>
-                        <button id="clear-btn" class="btn btn-danger">清空</button>
+                        <button id="import-btn" class="btn btn-secondary" data-i18n="import">导入</button>
+                        <button id="download-btn" class="btn btn-secondary" data-i18n="download">下载</button>
+                        <button id="clear-btn" class="btn btn-danger" data-i18n="clear">清空</button>
                     </div>
                 </div>
 
@@ -70,7 +85,7 @@
                     <!-- 历史记录将动态插入 -->
                 </div>
 
-                <div id="empty-state" class="empty-state">
+                <div id="empty-state" class="empty-state" data-i18n="emptyHistory">
                     暂无历史记录
                 </div>
             </section>

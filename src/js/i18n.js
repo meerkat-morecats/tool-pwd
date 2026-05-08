@@ -13,6 +13,11 @@ export const i18n = {
             generateSection: '生成密码',
             historySection: '历史记录',
 
+            // SEO
+            seoTitle: '随机密码生成器 - 安全免费的在线密码工具',
+            seoDescription: '免费在线随机密码生成器，支持自定义密码长度和字符类型，本地存储历史记录，安全可靠无需注册。生成强密码，保护您的账户安全。',
+            seoKeywords: '密码生成器,随机密码,强密码生成,在线密码工具,密码管理,安全密码,密码生成,免费密码生成器',
+
             // 配置
             passwordLength: '密码长度',
             uppercase: '大写字母 (A-Z)',
@@ -73,6 +78,11 @@ export const i18n = {
             title: 'Password Generator',
             generateSection: 'Generate Password',
             historySection: 'History',
+
+            // SEO
+            seoTitle: 'Password Generator - Secure Free Online Password Tool',
+            seoDescription: 'Free online random password generator. Customize password length and character types. Local storage for history, secure and no registration required. Generate strong passwords to protect your accounts.',
+            seoKeywords: 'password generator,random password,strong password generator,online password tool,password management,secure password,password maker,free password generator',
 
             // Config
             passwordLength: 'Password Length',

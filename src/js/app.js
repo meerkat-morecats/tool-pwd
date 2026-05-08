@@ -177,6 +177,35 @@ export const App = {
             const key = el.getAttribute('data-i18n-placeholder');
             el.placeholder = this.i18n.t(key);
         });
+
+        // 更新 SEO meta 标签
+        this.updateSeoMeta();
+    },
+
+    /**
+     * 更新 SEO meta 标签
+     */
+    updateSeoMeta() {
+        // 更新 title
+        document.title = this.i18n.t('seoTitle');
+
+        // 更新 description
+        const descMeta = document.querySelector('meta[name="description"]');
+        if (descMeta) {
+            descMeta.setAttribute('content', this.i18n.t('seoDescription'));
+        }
+
+        // 更新 keywords
+        const keywordsMeta = document.querySelector('meta[name="keywords"]');
+        if (keywordsMeta) {
+            keywordsMeta.setAttribute('content', this.i18n.t('seoKeywords'));
+        }
+
+        // 更新 Open Graph
+        const ogTitle = document.querySelector('meta[property="og:title"]');
+        const ogDesc = document.querySelector('meta[property="og:description"]');
+        if (ogTitle) ogTitle.setAttribute('content', this.i18n.t('seoTitle'));
+        if (ogDesc) ogDesc.setAttribute('content', this.i18n.t('seoDescription'));
     },
 
     /**
